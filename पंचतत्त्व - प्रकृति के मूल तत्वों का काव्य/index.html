@@ -7,6 +7,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Yatra+One&family=Cinzel:wght@700&display=swap" rel="stylesheet">
     
 <style>
+
+    /* ==========================================================================
+   MOBILE OPTIMIZATION (SMOOTH PERFORMANCE & RESPONSIVENESS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* मोबाइल पर भारी ग्राफिक्स बंद करें ताकि हैंग न हो */
+    .face {
+        background-image: none !important; /* SVG Noise बंद */
+        background-color: var(--paper-base);
+    }
+    .face.is-cover {
+        background-image: none !important;
+        background-color: var(--cover-base);
+    }
+    
+    /* टेक्स्ट को स्क्रीन पर फिट करने के लिए मार्जिन कम करें */
+    .page-content {
+        padding: 40px 15px 50px 15px !important;
+    }
+    .face.front .page-content { padding-left: 25px !important; }
+    .face.back .page-content { padding-right: 25px !important; }
+    
+    .book-title { font-size: 3.5rem; }
+    .poem-title { font-size: 1.8rem; margin-bottom: 20px; }
+    .stanza { font-size: 1.1rem; margin-bottom: 15px; line-height: 1.6; }
+    
+    /* मोबाइल पर टॉप कंट्रोल्स (ज़ूम/कैंडल) का साइज़ और जगह */
+    .top-controls { top: 10px; right: 10px; gap: 10px; }
+    .icon-btn { font-size: 1.2rem; padding: 8px 10px; }
+    
+    /* बटन्स को छोटा करें */
+    .controls { bottom: 15px; width: 100%; justify-content: center; }
+    .btn { font-size: 1rem; padding: 10px 20px; }
+}
 /* ==========================================================================
    PART 1: VARIABLES, 3D SCENE & AMBIENT LIGHTING
    ========================================================================== */
@@ -724,7 +758,7 @@ body.candle-mode::after {
                 <h1 class="book-title">पंचतत्त्व</h1>
                 <div class="book-subtitle">प्रकृति के मूल तत्वों का काव्य</div>
             </div>
-            <div class="author-name">कवि: सुमित कुमार गुप्त</div>
+            <div class="author-name">कवि: सुमित कुमार वैद्य</div>
         </div>
 
         <!-- आंतरिक मुखपृष्ठ (INNER COVER PAGE) -->
@@ -734,7 +768,7 @@ body.candle-mode::after {
                 <h1 class="inner-title">पंचतत्त्व</h1>
                 <h3 class="inner-subtitle">प्रकृति के मूल तत्वों का काव्य</h3>
                 <div class="inner-divider"></div>
-                <h4 class="inner-author">सुमित कुमार गुप्त</h4>
+                <h4 class="inner-author">सुमित कुमार वैद्य</h4>
                 <div class="seal">प्रथम<br>संस्करण</div>
             </div>
         </div>
@@ -777,11 +811,11 @@ body.candle-mode::after {
                 <div class="bio-card">
                     <!-- एनिमेटेड अवतार -->
                     <div class="bio-avatar-container">
-                        <img src="./sumit.png" alt="सुमित कुमार गुप्त" class="bio-avatar">
+                        <img src="./sumit.png" alt="सुमित कुमार वैद्य" class="bio-avatar">
                     </div>
 
                     <!-- नाम -->
-                    <div class="bio-name">सुमित कुमार गुप्त</div>
+                    <div class="bio-name">सुमित कुमार वैद्य</div>
                     <span class="bio-realname">(मूल नाम: सुमित दासगुप्त)</span>
 
                     <!-- परिचय -->
@@ -1196,6 +1230,55 @@ body.candle-mode::after {
                 }
             }, 100);
         });
+
+
+        // --- टच स्वाइप जेस्चर (Touch Swipe for Mobile) ---
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            // जब स्क्रीन पर उंगली रखी जाए
+            document.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, {passive: true});
+
+            // जब उंगली हटाई जाए
+            document.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, {passive: true});
+
+            function handleSwipe() {
+                let swipeThreshold = 50; // कम से कम 50px का स्वाइप होना चाहिए
+                if (touchEndX < touchStartX - swipeThreshold) {
+                    nextPage(); // बायीं ओर स्वाइप (Left) -> अगला पन्ना
+                }
+                if (touchEndX > touchStartX + swipeThreshold) {
+                    prevPage(); // दायीं ओर स्वाइप (Right) -> पिछला पन्ना
+                }
+            }
+
+            // --- रिस्पॉन्सिवनेस (Responsiveness & Flat Mobile View) ---
+            function handleResize() {
+                const wrapper = document.getElementById('book-wrapper');
+                const targetWidth = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--book-width')) * 2;
+                const targetHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--book-height'));
+                
+                // मोबाइल के लिए पैडिंग कम रखी गई है
+                const paddingX = window.innerWidth <= 768 ? 10 : 40; 
+                const paddingY = window.innerWidth <= 768 ? 80 : 100;
+                
+                const scaleX = (window.innerWidth - paddingX) / targetWidth;
+                const scaleY = (window.innerHeight - paddingY) / targetHeight;
+                let finalScale = Math.min(scaleX, scaleY, 1);
+                
+                if (window.innerWidth <= 768) {
+                    // मोबाइल पर: 3D घुमाव हटा दें ताकि किताब सीधी और बड़ी दिखे (रेंडरिंग स्मूथ हो)
+                    wrapper.style.transform = `scale(${finalScale})`;
+                } else {
+                    // डेस्कटॉप पर: असली टेबल जैसा 3D लुक
+                    wrapper.style.transform = `rotateX(5deg) rotateY(-2deg) scale(${finalScale})`;
+                }
+            }
     </script>
 </body>
 </html>
