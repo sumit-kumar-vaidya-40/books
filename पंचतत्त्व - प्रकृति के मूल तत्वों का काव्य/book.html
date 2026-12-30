@@ -40,6 +40,12 @@
     /* बटन्स को छोटा करें */
     .controls { bottom: 15px; width: 100%; justify-content: center; }
     .btn { font-size: 1rem; padding: 10px 20px; }
+
+    .face.is-cover.back .page-content { padding: 0 !important; }
+    .back-cover-wrapper { padding: 30px 28px 70px 28px; }
+    .back-cover-ornament { width: 46px; height: 46px; margin-bottom: 34px; }
+    .back-cover-quote { font-size: 1.2rem; line-height: 1.85; padding: 26px 4px; }
+    .back-cover-footer { font-size: 0.9rem; bottom: 28px; }
 }
 /* ==========================================================================
    PART 1: VARIABLES, 3D SCENE & AMBIENT LIGHTING
@@ -712,6 +718,85 @@ body.candle-mode::after {
     white-space: nowrap;
 }
 
+/* ==========================================================================
+   BACK COVER DESIGN (पश्च आवरण)
+   ========================================================================== */
+.face.is-cover.back .page-content {
+    padding: 0; /* Keep back cover perfectly centered (overrides spine padding) */
+}
+
+/* Remove dashed stitching on back cover to match the clean look in your image.
+   Delete this rule if you want to keep the stitching like the front cover. */
+.face.is-cover.back::after {
+    display: none;
+}
+
+.back-cover-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 48px 90px 48px;
+    text-align: center;
+    z-index: 2;
+}
+
+.back-cover-ornament {
+    color: var(--gold-primary);
+    margin-bottom: 52px;
+    filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.55));
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    opacity: 0.85;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.back-cover-quote-box {
+    width: 82%;
+    max-width: 340px;
+}
+
+.back-cover-line {
+    width: 100%;
+    height: 1px;
+    background: rgba(230, 200, 117, 0.45);
+}
+
+.back-cover-quote {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2;
+    color: var(--gold-primary);
+    padding: 36px 8px;
+    margin: 0;
+    opacity: 0.9;
+    border-top: 1px solid rgba(230, 200, 117, 0.35);
+    border-bottom: 1px solid rgba(230, 200, 117, 0.35);
+    padding: 18px 24px;
+    max-width: 340px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.back-cover-footer {
+    position: absolute;
+    bottom: 42px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px var(--gold-shadow);
+    color: var(--gold-primary);
+    opacity: 0.7;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+}
+}
 </style>
 </head>
 <body>
@@ -794,7 +879,7 @@ body.candle-mode::after {
             <!-- प्रस्तावना -->
             <div class="poem-wrapper" data-toc="preface">
                 <h2 class="poem-title">प्रस्तावना</h2>
-                <img class="bg-watermark" src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&q=80&w=800" alt="प्रस्तावना पृष्ठभूमि">
+                <img class="bg-watermark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTldZYngdxFWXxLncvdmRBLK7A8emGcPj_lfufLMgxnw&s=10" alt="प्रस्तावना पृष्ठभूमि">
                 <div class="stanza" style="font-size: 1.15rem; font-style: normal; text-align: justify; font-weight: bold;">
                     मानव देह एवं यह अनंत ब्रह्मांड, दोनों ही पंचतत्त्वों—जल, पावक, गगन, समीर और धरा—से निर्मित हैं। 'पंचतत्त्व' काव्य-संग्रह इन्हीं मूलभूत तत्वों के प्रति मेरी एक विनम्र श्रद्धांजलि है। 
                 </div>
@@ -980,6 +1065,26 @@ body.candle-mode::after {
             </div>
             
         </div>
+
+                <!-- पश्च आवरण (BACK COVER PAGE) -->
+        <div data-type="back-cover">
+            <div class="back-cover-wrapper">
+                <div class="back-cover-ornament" aria-hidden="true">❦</div>
+
+                <div class="back-cover-quote-box">
+                    <div class="back-cover-line"></div>
+                    <p class="back-cover-quote">
+                        इन पाँच तत्त्वों का मेल ही,<br>
+                        प्रकृति कहलाता है।<br>
+                        यही है जीवन इस जग का,<br>
+                        मन इसे शीश नवाता है॥
+                    </p>
+                    <div class="back-cover-line"></div>
+                </div>
+
+                <div class="back-cover-footer">पंचतत्त्व • सुमित कुमार वैद्य</div>
+            </div>
+        </div>
     </div>
 
     <!-- मापक (Measure Box) - अदृश्य -->
@@ -1099,7 +1204,12 @@ body.candle-mode::after {
 
                 // ६. पश्च आवरण (Back Cover)
                 faces.push(createFace(false, false, true).element);
-                faces.push(createFace(true, true, false).element);
+                let backCoverFace = createFace(true, true, false);
+                let backCoverData = rawSource.querySelector('[data-type="back-cover"]');
+                if (backCoverData) {
+                    backCoverFace.content.innerHTML = backCoverData.innerHTML;
+                }
+                faces.push(backCoverFace.element);
 
                 // ७. अनुक्रमणिका कड़ियाँ (Index Links)
                 let indexItems = indexFace.element.querySelectorAll('li[data-target]');
